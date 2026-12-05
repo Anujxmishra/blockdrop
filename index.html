@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BlockDrop | Tetris Game</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1>BLOCK<span>DROP</span></h1>
+            <p>Classic Puzzle. Modern Experience.</p>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-layout">
+
+            <!-- Left Panel -->
+            <section class="game-info">
+
+                <div class="info-box">
+                    <h3>SCORE</h3>
+                    <p id="score">0</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>LEVEL</h3>
+                    <p id="level">1</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>LINES</h3>
+                    <p id="lines">0</p>
+                </div>
+
+                <div class="next-piece">
+                    <h3>NEXT PIECE</h3>
+                    <canvas id="next-canvas"
+                            width="120"
+                            height="120"></canvas>
+                </div>
+
+            </section>
+
+            <!-- Tetris Board -->
+            <section class="board-section">
+
+                <div class="board-wrapper">
+                    <canvas id="game-board"
+                            width="300"
+                            height="600">
+                    </canvas>
+
+                    <div id="game-message" class="game-message">
+                        <h2>BLOCKDROP</h2>
+                        <p>Ready to play?</p>
+                        <button id="start-btn">START GAME</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Panel -->
+            <section class="game-controls">
+
+                <h3>GAME CONTROLS</h3>
+
+                <button id="pause-btn">⏸ Pause</button>
+                <button id="restart-btn">↻ Restart</button>
+
+                <div class="key-guide">
+                    <h3>KEYBOARD</h3>
+                    <p>← → Move</p>
+                    <p>↑ Rotate</p>
+                    <p>↓ Soft Drop</p>
+                    <p>SPACE Hard Drop</p>
+                    <p>P Pause</p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Mobile Controls -->
+        <section class="mobile-controls">
+            <button id="move-left">◀</button>
+            <button id="rotate-piece">↻</button>
+            <button id="move-down">▼</button>
+            <button id="move-right">▶</button>
+            <button id="hard-drop">⤓</button>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with HTML, CSS & JavaScript</p>
+            <p>Learn. Play. Build. Deploy. 🚀</p>
+        </footer>
+
+    </div>
+
+    <!-- Connect JavaScript -->
+    <script src="game.js"></script>
+
+</body>
+</html> 
