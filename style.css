@@ -313,3 +313,23 @@ footer {
         aspect-ratio: 1 / 2;
     }
 } 
+#skip-btn {
+    background: #f59e0b;
+    color: #111827;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#skip-btn:hover {
+    background: #fbbf24;
+    transform: scale(1.05);
+}
+
+#skip-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
