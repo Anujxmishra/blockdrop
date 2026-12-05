@@ -83,7 +83,10 @@ const SHAPES = {
 
 let board = [];
 let activePiece = null;
-let nextPiece = null;
+let nextPiece = null; 
+
+let heldPiece = null;
+let canSkip = true;
 
 let score = 0;
 let level = 1;
@@ -127,6 +130,7 @@ function createPiece() {
 // 6. SPAWN NEW PIECE
 
 function spawnPiece() {
+    canSkip = true;
     activePiece = nextPiece || createPiece();
     nextPiece = createPiece();
 
@@ -145,6 +149,46 @@ function spawnPiece() {
     )) {
         endGame();
     }
+}
+// SKIP / SWAP BLOCK
+
+function skipBlock() {
+    if (!gameStarted || paused || gameOver || !activePiece || !canSkip) {
+        return;
+    }
+
+    const currentPiece = activePiece;
+
+    if (heldPiece === null) {
+        // First skip: Store current block
+        heldPiece = currentPiece;
+        activePiece = nextPiece;
+        nextPiece = createPiece();
+    } else {
+        // Second skip: Swap blocks
+        activePiece = heldPiece;
+        heldPiece = currentPiece;
+    }
+
+    activePiece.x = Math.floor(
+        (COLS - activePiece.shape[0].length) / 2
+    );
+
+    activePiece.y = 0;
+
+    canSkip = false;
+
+    drawNextPiece();
+
+    if (collides(
+        activePiece.shape,
+        activePiece.x,
+        activePiece.y
+    )) {
+        endGame();
+    }
+
+    drawBoard();
 }
 
 // 7. COLLISION DETECTION
@@ -505,6 +549,9 @@ function startGame() {
     level = 1;
     lines = 0;
 
+    heldPiece = null;
+    canSkip = true;
+
     gameOver = false;
     paused = false;
     gameStarted = true;
@@ -624,6 +671,10 @@ document.addEventListener("keydown", event => {
         togglePause();
     }
 
+    if (event.key.toLowerCase() === "c") {
+    skipBlock();
+    }
+
     drawBoard();
 });
 
@@ -639,7 +690,11 @@ startButton.addEventListener("click", () => {
 
 pauseButton.addEventListener("click", togglePause);
 
-restartButton.addEventListener("click", startGame);
+restartButton.addEventListener("click", startGame); 
+
+// Skip button
+document.getElementById("skip-btn")
+    .addEventListener("click", skipBlock); 
 
 // Mobile controls
 document.getElementById("move-left")
