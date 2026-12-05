@@ -1,0 +1,315 @@
+/* =========================
+   1. GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #080b16;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* =========================
+   2. MAIN CONTAINER
+========================= */
+
+.game-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+/* =========================
+   3. GAME HEADER
+========================= */
+
+.game-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.game-header h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #38bdf8;
+}
+
+.game-header h1 span {
+    color: #a78bfa;
+}
+
+.game-header p {
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
+/* =========================
+   4. GAME LAYOUT
+========================= */
+
+.game-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 35px;
+}
+
+/* =========================
+   5. LEFT INFO PANEL
+========================= */
+
+.game-info {
+    width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-box,
+.next-piece {
+    background: #111827;
+    border: 1px solid #26344d;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.info-box h3,
+.next-piece h3 {
+    color: #94a3b8;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.info-box p {
+    color: #38bdf8;
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.next-piece canvas {
+    margin-top: 15px;
+    max-width: 100%;
+}
+
+/* =========================
+   6. GAME BOARD
+========================= */
+
+.board-section {
+    position: relative;
+}
+
+.board-wrapper {
+    position: relative;
+    border: 3px solid #38bdf8;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+}
+
+#game-board {
+    display: block;
+    width: 300px;
+    height: 600px;
+    background: #101827;
+}
+
+/* =========================
+   7. START SCREEN
+========================= */
+
+.game-message {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 11, 22, 0.94);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+}
+
+.game-message h2 {
+    font-size: 30px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.game-message p {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+#start-btn {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#start-btn:hover {
+    background: #0369a1;
+}
+
+/* =========================
+   8. RIGHT CONTROLS PANEL
+========================= */
+
+.game-controls {
+    width: 180px;
+    background: #111827;
+    border: 1px solid #26344d;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.game-controls h3 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.game-controls > button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+}
+
+.game-controls button:hover {
+    background: #0284c7;
+}
+
+.key-guide {
+    margin-top: 25px;
+    border-top: 1px solid #26344d;
+    padding-top: 20px;
+}
+
+.key-guide p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 13px 0;
+}
+
+/* =========================
+   9. MOBILE CONTROLS
+========================= */
+
+.mobile-controls {
+    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.mobile-controls button {
+    width: 55px;
+    height: 50px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.mobile-controls button:hover {
+    background: #0284c7;
+}
+
+/* =========================
+   10. FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    margin-top: 55px;
+    padding: 25px;
+    border-top: 1px solid #26344d;
+    color: #64748b;
+    line-height: 2;
+    font-size: 13px;
+}
+
+/* =========================
+   11. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+    .game-layout {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .game-info {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .info-box {
+        flex: 1;
+        min-width: 90px;
+    }
+
+    .next-piece {
+        display: none;
+    }
+
+    .game-controls {
+        width: 100%;
+        text-align: center;
+    }
+
+    .game-controls > button {
+        width: 40%;
+        margin: 5px;
+    }
+
+    .key-guide {
+        display: none;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .game-container {
+        padding: 20px 10px;
+    }
+
+    .game-header h1 {
+        font-size: 32px;
+    }
+
+    #game-board {
+        width: min(300px, 85vw);
+        height: auto;
+        aspect-ratio: 1 / 2;
+    }
+} 
