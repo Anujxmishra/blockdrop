@@ -10,6 +10,9 @@ const ctx = canvas.getContext("2d");
 const nextCanvas = document.getElementById("next-canvas");
 const nextCtx = nextCanvas.getContext("2d");
 
+const holdCanvas = document.getElementById("hold-canvas");
+const holdCtx = holdCanvas.getContext("2d");
+
 const scoreDisplay = document.getElementById("score");
 const levelDisplay = document.getElementById("level");
 const linesDisplay = document.getElementById("lines");
@@ -179,6 +182,7 @@ function skipBlock() {
     canSkip = false;
 
     drawNextPiece();
+    drawHeldPiece();
 
     if (collides(
         activePiece.shape,
@@ -514,6 +518,52 @@ function drawNextPiece() {
     });
 }
 
+// DRAW HOLD BLOCK
+
+function drawHeldPiece() {
+    holdCtx.clearRect(
+        0,
+        0,
+        holdCanvas.width,
+        holdCanvas.height
+    );
+
+    if (!heldPiece) return;
+
+    const size = 24;
+    const shape = heldPiece.shape;
+
+    const offsetX =
+        (holdCanvas.width - shape[0].length * size) / 2;
+
+    const offsetY =
+        (holdCanvas.height - shape.length * size) / 2;
+
+    shape.forEach((row, y) => {
+        row.forEach((value, x) => {
+            if (value) {
+                holdCtx.fillStyle = heldPiece.color;
+
+                holdCtx.fillRect(
+                    offsetX + x * size,
+                    offsetY + y * size,
+                    size,
+                    size
+                );
+
+                holdCtx.strokeStyle = "#080e1c";
+                holdCtx.lineWidth = 2;
+
+                holdCtx.strokeRect(
+                    offsetX + x * size,
+                    offsetY + y * size,
+                    size,
+                    size
+                );
+            }
+        });
+    });
+}
 // 18. GAME OVER
 
 function endGame() {
@@ -551,6 +601,8 @@ function startGame() {
 
     heldPiece = null;
     canSkip = true;
+
+    drawHeldPiece();
 
     gameOver = false;
     paused = false;
@@ -719,6 +771,7 @@ nextPiece = createPiece();
 
 updateStats();
 drawNextPiece();
+drawHeldPiece();
 drawBoard();
 
 showMessage(
