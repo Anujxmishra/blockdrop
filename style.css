@@ -333,3 +333,24 @@ footer {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.hold-piece {
+    text-align: center;
+    background: #101827;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+.hold-piece h3 {
+    color: #f59e0b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#hold-canvas {
+    background: #080e1c;
+    border-radius: 6px;
+    display: block;
+    margin: auto;
+}
