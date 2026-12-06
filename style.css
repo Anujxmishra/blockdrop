@@ -354,3 +354,15 @@ footer {
     display: block;
     margin: auto;
 }
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.footer strong {
+    color: #f59e0b;
+}
