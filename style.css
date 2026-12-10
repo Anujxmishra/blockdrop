@@ -1,368 +1,332 @@
-/* =========================
-   1. GLOBAL STYLING
-========================= */
+
+/* ==============================
+   BLOCKDROP - NEON ARCADE THEME
+================================ */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
-    background: #080b16;
-    color: #ffffff;
+    font-family: Arial, sans-serif;
+    background: #0B1020;
+    color: #F8FAFC;
     min-height: 100vh;
 }
 
-/* =========================
-   2. MAIN CONTAINER
-========================= */
-
 .game-container {
-    max-width: 1200px;
+    width: min(1200px, 95%);
     margin: auto;
-    padding: 30px 20px;
+    padding: 20px 0;
 }
 
-/* =========================
-   3. GAME HEADER
-========================= */
+/* HEADER */
 
 .game-header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
 }
 
 .game-header h1 {
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    color: #38bdf8;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: #F8FAFC;
 }
 
 .game-header h1 span {
-    color: #a78bfa;
+    color: #22D3EE;
 }
 
 .game-header p {
-    color: #94a3b8;
-    margin-top: 10px;
+    color: #94A3B8;
+    margin-top: 8px;
 }
 
-/* =========================
-   4. GAME LAYOUT
-========================= */
+/* MAIN LAYOUT */
 
 .game-layout {
-    display: flex;
+    display: grid;
+    grid-template-columns: 190px 1fr 190px;
+    gap: 25px;
+    align-items: start;
     justify-content: center;
-    align-items: flex-start;
-    gap: 35px;
 }
 
-/* =========================
-   5. LEFT INFO PANEL
-========================= */
+/* PANELS */
 
-.game-info {
-    width: 160px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+.game-info,
+.game-controls {
+    background: #151D32;
+    border: 1px solid #293650;
+    border-radius: 16px;
+    padding: 16px;
 }
 
 .info-box,
-.next-piece {
-    background: #111827;
-    border: 1px solid #26344d;
-    padding: 20px;
+.next-piece,
+.hold-piece {
+    background: #202B45;
     border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
     text-align: center;
 }
 
 .info-box h3,
-.next-piece h3 {
-    color: #94a3b8;
-    font-size: 13px;
-    letter-spacing: 2px;
+.next-piece h3,
+.hold-piece h3 {
+    font-size: 12px;
+    color: #94A3B8;
+    letter-spacing: 1px;
 }
 
 .info-box p {
-    color: #38bdf8;
-    font-size: 30px;
+    color: #22D3EE;
+    font-size: 28px;
     font-weight: bold;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
-.next-piece canvas {
-    margin-top: 15px;
+.next-piece canvas,
+.hold-piece canvas {
+    display: block;
     max-width: 100%;
+    margin: 8px auto 0;
 }
 
-/* =========================
-   6. GAME BOARD
-========================= */
+/* GAME BOARD */
 
 .board-section {
-    position: relative;
+    display: flex;
+    justify-content: center;
 }
 
 .board-wrapper {
     position: relative;
-    border: 3px solid #38bdf8;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+    background: #111827;
+    border: 2px solid #22D3EE;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 0 22px rgba(34, 211, 238, 0.15);
 }
 
 #game-board {
     display: block;
-    width: 300px;
-    height: 600px;
-    background: #101827;
+    max-width: 100%;
+    height: auto;
 }
 
-/* =========================
-   7. START SCREEN
-========================= */
+/* GAME MESSAGE */
 
 .game-message {
     position: absolute;
-    inset: 0;
-    background: rgba(8, 11, 22, 0.94);
+    inset: 8px;
+    background: rgba(11, 16, 32, 0.94);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 15px;
     text-align: center;
-    padding: 15px;
+    border-radius: 8px;
 }
 
 .game-message h2 {
-    font-size: 30px;
-    color: #38bdf8;
-    margin-bottom: 15px;
+    color: #22D3EE;
+    font-size: 28px;
 }
 
 .game-message p {
-    color: #94a3b8;
-    margin-bottom: 25px;
+    color: #CBD5E1;
+}
+
+button {
+    background: #202B45;
+    color: #F8FAFC;
+    border: 1px solid #354766;
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #22D3EE;
+    color: #0B1020;
+    border-color: #22D3EE;
+    transform: translateY(-2px);
 }
 
 #start-btn {
-    background: #0284c7;
-    color: white;
+    background: #22D3EE;
+    color: #0B1020;
     border: none;
-    padding: 14px 30px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
 }
 
-#start-btn:hover {
-    background: #0369a1;
-}
-
-/* =========================
-   8. RIGHT CONTROLS PANEL
-========================= */
-
-.game-controls {
-    width: 180px;
-    background: #111827;
-    border: 1px solid #26344d;
-    padding: 22px;
-    border-radius: 12px;
-}
+/* GAME CONTROLS */
 
 .game-controls h3 {
-    color: #38bdf8;
-    margin-bottom: 20px;
-    font-size: 14px;
+    font-size: 13px;
+    color: #22D3EE;
+    margin-bottom: 14px;
 }
 
 .game-controls > button {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 12px;
-    border: none;
-    border-radius: 7px;
-    background: #1e293b;
-    color: white;
-    cursor: pointer;
+    margin-bottom: 10px;
 }
 
-.game-controls button:hover {
-    background: #0284c7;
+#skip-btn {
+    border-color: #E879F9;
+    color: #E879F9;
 }
 
 .key-guide {
-    margin-top: 25px;
-    border-top: 1px solid #26344d;
-    padding-top: 20px;
+    border-top: 1px solid #354766;
+    margin-top: 15px;
+    padding-top: 15px;
 }
 
 .key-guide p {
-    color: #94a3b8;
     font-size: 12px;
-    margin: 13px 0;
+    color: #CBD5E1;
+    margin: 10px 0;
 }
 
-/* =========================
-   9. MOBILE CONTROLS
-========================= */
+/* MOBILE CONTROLS */
 
 .mobile-controls {
     display: none;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 450px;
 }
 
 .mobile-controls button {
-    width: 55px;
-    height: 50px;
-    background: #1e293b;
-    color: white;
-    border: 1px solid #38bdf8;
-    border-radius: 10px;
+    min-height: 48px;
     font-size: 20px;
-    cursor: pointer;
+    background: #202B45;
+    border-color: #22D3EE;
 }
 
-.mobile-controls button:hover {
-    background: #0284c7;
-}
-
-/* =========================
-   10. FOOTER
-========================= */
+/* FOOTER */
 
 footer {
     text-align: center;
-    margin-top: 55px;
-    padding: 25px;
-    border-top: 1px solid #26344d;
-    color: #64748b;
-    line-height: 2;
-    font-size: 13px;
+    color: #64748B;
+    font-size: 12px;
+    margin-top: 25px;
 }
 
-/* =========================
-   11. RESPONSIVE DESIGN
-========================= */
+.footer {
+    color: #94A3B8;
+}
 
-@media (max-width: 850px) {
+.footer strong {
+    color: #22D3EE;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .game-layout {
+        grid-template-columns: 150px 1fr;
+    }
+
+    .game-controls {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .game-controls h3,
+    .key-guide {
+        grid-column: 1 / -1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .game-container {
+        width: 94%;
+        padding: 12px 0;
+    }
+
+    .game-header {
+        margin-bottom: 18px;
+    }
+
+    .game-header h1 {
+        font-size: 28px;
+    }
+
+    .game-header p {
+        font-size: 12px;
+    }
 
     .game-layout {
-        flex-wrap: wrap;
-        gap: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
     }
 
     .game-info {
         width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 10px;
     }
 
     .info-box {
-        flex: 1;
-        min-width: 90px;
+        margin: 0;
+        padding: 10px 4px;
     }
 
-    .next-piece {
-        display: none;
+    .info-box p {
+        font-size: 22px;
+    }
+
+    .next-piece,
+    .hold-piece {
+        margin: 0;
+        padding: 8px;
+        grid-column: span 1;
+    }
+
+    .next-piece canvas,
+    .hold-piece canvas {
+        width: 65px;
+        height: 65px;
+    }
+
+    .board-wrapper {
+        padding: 5px;
+    }
+
+    #game-board {
+        width: min(72vw, 300px);
+        height: auto;
     }
 
     .game-controls {
-        width: 100%;
-        text-align: center;
-    }
-
-    .game-controls > button {
-        width: 40%;
-        margin: 5px;
-    }
-
-    .key-guide {
         display: none;
     }
 
     .mobile-controls {
-        display: flex;
-    }
-}
-
-@media (max-width: 400px) {
-
-    .game-container {
-        padding: 20px 10px;
+        display: grid;
+        width: 100%;
     }
 
-    .game-header h1 {
-        font-size: 32px;
+    footer {
+        margin-top: 15px;
     }
-
-    #game-board {
-        width: min(300px, 85vw);
-        height: auto;
-        aspect-ratio: 1 / 2;
-    }
-} 
-#skip-btn {
-    background: #f59e0b;
-    color: #111827;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-#skip-btn:hover {
-    background: #fbbf24;
-    transform: scale(1.05);
-}
-
-#skip-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.hold-piece {
-    text-align: center;
-    background: #101827;
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid #334155;
-}
-
-.hold-piece h3 {
-    color: #f59e0b;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-#hold-canvas {
-    background: #080e1c;
-    border-radius: 6px;
-    display: block;
-    margin: auto;
-}
-
-.footer {
-    text-align: center;
-    padding: 15px;
-    margin-top: 20px;
-    color: #94a3b8;
-    font-size: 14px;
-}
-
-.footer strong {
-    color: #f59e0b;
 }
